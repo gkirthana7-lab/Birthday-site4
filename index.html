@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Birthday Surprise 💞</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Georgia, serif;
+  overflow:hidden;
+  height:100vh;
+}
+
+/* SLIDES */
+.slide{
+  display:none;
+  width:100%;
+  height:100vh;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
+.slide.active{display:flex;}
+
+/* BOX */
+.box{
+  width:90%;
+  max-width:900px;
+  padding:25px;
+  border-radius:25px;
+  background:rgba(255,255,255,0.18);
+}
+
+/* BUTTON */
+button{
+  padding:12px 30px;
+  border:none;
+  border-radius:25px;
+  background:#ff4d6d;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+  margin:10px;
+}
+
+/* FLOATING HEARTS – MINIMAL */
+.float-heart{
+  position:fixed;
+  bottom:-40px;
+  font-size:20px;
+  animation:floatUp 10s linear infinite;
+  opacity:0.45;
+  pointer-events:none;
+}
+@keyframes floatUp{
+  0%{transform:translateY(0);opacity:0;}
+  20%{opacity:1;}
+  100%{transform:translateY(-110vh);opacity:0;}
+}
+
+/* COUNTDOWN */
+.count{font-size:70px;font-weight:bold;}
+
+/* MEMORIES */
+.memories{
+  display:flex;
+  gap:16px;
+  overflow-x:auto;
+  scroll-snap-type:x mandatory;
+}
+.memories::-webkit-scrollbar{display:none;}
+.mem{
+  min-width:240px;
+  scroll-snap-align:center;
+  position:relative;
+}
+.mem img{
+  width:100%;
+  height:190px;
+  object-fit:cover;
+  border-radius:18px;
+}
+.mem-heart{
+  position:absolute;
+  bottom:12px;
+  right:14px;
+  font-size:28px;
+  cursor:pointer;
+}
+.msg{
+  display:none;
+  margin-top:8px;
+  color:#ff3d6d;
+  font-weight:bold;
+}
+
+/* NOTE */
+.note{
+  background:linear-gradient(135deg,#fff7c7,#ffe7a8);
+  padding:25px;
+  border-radius:25px;
+  width:90%;
+  max-width:900px;
+}
+.inner-note{
+  background:white;
+  padding:20px;
+  border-radius:20px;
+  max-height:320px;
+  overflow-y:auto;
+  color:black;
+  line-height:1.6;
+}
+
+/* FINAL PHOTOS */
+.final-photos{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+  margin:15px 0;
+}
+.final-photos img{
+  width:95%;
+ height:150px;
+  object-fit:contain;
+  border-radius:14px;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" src="music.mp3" loop></audio>
+
+<!-- FLOATING HEARTS -->
+<script>
+for(let i=0;i<6;i++){
+  let h=document.createElement("div");
+  h.className="float-heart";
+  h.innerText="💞";
+  h.style.left=Math.random()*100+"vw";
+  h.style.animationDelay=Math.random()*8+"s";
+  document.body.appendChild(h);
+}
+</script>
+
+<!-- SLIDE 1 -->
+<div class="slide active" style="background:linear-gradient(135deg,#ffdede,#ffcadf);">
+  <div class="box">
+    <h1>Hi Night Bat 💞</h1>
+    <p>Your putti has something special for you...</p>
+    <p>Are you ready for a surprise made just for you?</p>
+    <button onclick="start()">YES PLEASE</button>
+    <button onclick="alert('Too Bad 😭')">NO THANK YOU</button>
+  </div>
+</div>
+
+<!-- SLIDE 2 -->
+<div class="slide" style="background:linear-gradient(135deg,#fff0d6,#ffe6ec);">
+  <div class="box">
+    <div class="count" id="count">5</div>
+    <p>You’re ready for the surprise from your putti 💞</p>
+  </div>
+</div>
+
+<!-- SLIDE 3 -->
+<div class="slide" style="background:linear-gradient(135deg,#ffe1c6,#ffc2e1);">
+  <div class="box">
+    <h1>🎉 HAPPIEST BIRTHDAY PAVAN KALYAN.R.K💞🫂🎉</h1>
+    <p> I wish you get all the happiness,love and success you deserve lots of love bhuduu....😚🫀</p>
+    <button onclick="next()">Next ➡</button>
+  </div>
+</div>
+
+<!-- SLIDE 4 MEMORIES -->
+<div class="slide" style="background:linear-gradient(135deg,#fff7c7,#ffe7a8);">
+  <div class="box">
+    <h1>📸 Our Memories</h1>
+    <div class="memories">
+      <div class="mem">
+        <img src="Photo.1jpg">
+        <div class="mem-heart" onclick="heart(this)">🤍🤍</div>
+        <div class="msg">Best Day👀👀</div>
+      </div>
+      <div class="mem">
+        <img src="Photo.2jpg">
+        <div class="mem-heart" onclick="heart(this)">🤍</div>
+        <div class="msg">This Day ,This Smile,you💞</div>
+      </div>
+      <div class="mem">
+        <img src="Photo.3jpg">
+        <div class="mem-heart" onclick="heart(this)">🤍</div>
+        <div class="msg">cute moments ☺️</div>
+      </div>
+      <div class="mem">
+        <img src="Photo.5jpg">
+        <div class="mem-heart" onclick="heart(this)">🤍</div>
+        <div class="msg">just U and I🫠</div>
+      </div>
+      <div class="mem">
+        <img src="Photo.4jpg">
+        <div class="mem-heart" onclick="heart(this)">🤍</div>
+        <div class="msg">My safest place your 
+             harms❤️</div>
+      </div>
+    </div>
+    <button onclick="next()">Next ➡</button>
+  </div>
+</div>
+
+<!-- SLIDE 5 LONG NOTE -->
+<div class="slide">
+  <div class="note">
+    <h2>💌 From My Heart</h2>
+    <div class="inner-note">
+On this special day, I just want you to know how deeply loved you are.  
+    Every smile of yours, every little moment we share, means more to me  
+    than words can explain. You are my happiness, my safe place, and my  
+    forever favorite person. I’m so grateful that the universe chose you  
+    for me 🫂The every moment which we spent together is a new memories which we adding on...and i really don't know how we got close in veryless time frame in these 7months.it's like always we fight we fix we stay i hope these stays forever untill we are together i know you have meet many others girl.but u  
+         have never meet girl like me......😁✨bhuduuu maa i really don't knw what to tell u because these is not the first time which Im writing you long notes...earlier also i have written but these time I'm completely blank kanna may be because i have told u all the things that is why i guess there is nothing much to tell here... i wish you get whatever you deserve in your life.i hope u find ur girl very sooner and more of happiness and wealth, health in ur life and u will always tell Rayariddare i believe in these.... may he give all you need and also me along with you 😅🫂 okay i guesss its enough nevertheless neverthemore i love youuuuu so muchhh......i have not told these sentences but still todays its your day i want you to know how much ur special to me soooo lots of love 😘 💕   
+                  from your  
+                Eleven,baby❣️ 
+    </div>
+    <button onclick="next()">Next ➡</button>
+  </div>
+</div>
+
+<!-- SLIDE 6 FINAL -->
+<div class="slide" style="background:linear-gradient(135deg,#ffe7c7,#ffd4a6);">
+  <div class="box">
+    <h1>Once Again Happiest Birthday Night Bat 💞</h1>
+
+    <div class="final-photos">
+      <img src="photo6.jpg">
+      <img src="Photo.7jpg">
+      <img src="Photo.8jpg">
+      <img src="photo.9jpg">
+    </div>
+
+    <div class="inner-note" style="margin-top:15px;">
+You are my comfort place.<br>
+You are my bestest friend.<br>
+You make me feel special every day.<br>
+I promise to stand by you.<br>
+I love you beyond words.<br>
+Your smile is my happiness.<br>
+May all your dreams come true.<br>
+This chapter is special because it’s yours.<br>
+Forever yours 💞
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<script>
+let slides=document.querySelectorAll(".slide");
+let current=0;
+
+function show(n){
+  slides[current].classList.remove("active");
+  current=n;
+  slides[current].classList.add("active");
+  if(current===2){
+    confetti({particleCount:120,spread:100,origin:{y:0.6}});
+  }
+}
+function next(){ if(current<slides.length-1) show(current+1); }
+
+function start(){
+  document.getElementById("music").play();
+  show(1);
+  let c=5;
+  let i=setInterval(()=>{
+    c--;
+    document.getElementById("count").innerText=c;
+    if(c===0){ clearInterval(i); show(2); }
+  },1000);
+}
+
+function heart(el){
+  el.innerText="❤️";
+  el.nextElementSibling.style.display="block";
+}
+</script>
+
+</body>
+</html>
